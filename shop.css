@@ -1,0 +1,56 @@
+:root {
+    color-scheme: dark;
+    font: 100%/1.55 system-ui, sans-serif;
+    background: #111319;
+    color: #eeeff4;
+    --accent: #ffb64c;
+    --border: #414654;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+.wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 1.3rem; font-weight: 800; text-decoration: none; color: inherit; }
+.brand span { color: var(--accent); }
+nav { display: flex; gap: 1.25rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.05; max-width: 16ch; }
+h2 { line-height: 1.2; margin-top: 0; }
+h3 { margin: 0; }
+section { margin-block: 2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.card { background: #1d2029; border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; }
+.card form, form.card { display: grid; align-content: start; gap: 0.9rem; }
+label { display: grid; gap: 0.35rem; }
+.check { display: flex; align-items: baseline; gap: 0.6rem; }
+input, button { font: inherit; }
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #6c7485;
+    border-radius: 0.45rem;
+    color: inherit;
+    background: #14171f;
+}
+button {
+    justify-self: start;
+    color: #1a130a;
+    background: var(--accent);
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    border-radius: 0.45rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+:focus-visible { outline: 2px solid #ffd08b; outline-offset: 3px; }
+.notice { padding: 0.75rem 1rem; border-inline-start: 3px solid var(--accent); background: #232734; }
+button:disabled { opacity: 0.65; cursor: default; }
+output:empty { display: none; }

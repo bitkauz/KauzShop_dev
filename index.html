@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KauzShop · Vorschau</title>
+  <link rel="stylesheet" href="shop.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./">Kauz<span>Shop</span></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#module">Module</a>
+    <a href="#tickets">Tickets</a>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>Module und Veranstaltungstickets</h1>
+  <p class="notice">Interaktive Vorschau mit Beispieldaten. Deine Eingaben bleiben in dieser Ansicht.</p>
+  <section id="module">
+    <h2>Interesse an Modulen vormerken</h2>
+    <div class="grid">
+      <form class="card" method="dialog" data-project="LightKauz">
+        <h3>LightKauz</h3>
+        <label>Demo-E-Mail-Adresse
+          <input type="email" value="vorschau@example.invalid" readonly>
+        </label>
+        <label class="check">
+          <input type="checkbox" required>
+          Ich möchte per E-Mail Neuigkeiten zu den Modulen von LightKauz erhalten.
+        </label>
+        <button type="submit" disabled>Vormerkung testen</button>
+        <output role="status"></output>
+      </form>
+      <form class="card" method="dialog" data-project="PyroKauz">
+        <h3>PyroKauz</h3>
+        <label>Demo-E-Mail-Adresse
+          <input type="email" value="vorschau@example.invalid" readonly>
+        </label>
+        <label class="check">
+          <input type="checkbox" required>
+          Ich möchte per E-Mail Neuigkeiten zum Projekt PyroKauz erhalten.
+        </label>
+        <button type="submit" disabled>Vormerkung testen</button>
+        <output role="status"></output>
+      </form>
+    </div>
+  </section>
+  <section id="tickets">
+    <h2>Ticketshop</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Bitkauz-Werkstattabend · Beispieltermin</h3>
+        <p><time datetime="2027-05-15T18:00:00+02:00">15.05.2027 · 18:00</time> Uhr · Wendhausen</p>
+        <p>Verfügbare Plätze <span id="available-seats">12</span></p>
+        <form id="reservation" method="dialog">
+          <label>Demo-E-Mail-Adresse
+            <input type="email" value="vorschau@example.invalid" readonly>
+          </label>
+          <label>Ticketanzahl
+            <input type="number" min="1" max="6" value="1" required>
+          </label>
+          <button type="submit" disabled>Reservierung testen</button>
+          <output role="status"></output>
+        </form>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
