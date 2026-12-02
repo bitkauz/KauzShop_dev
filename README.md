@@ -1,24 +1,39 @@
 # KauzShop
 
-KauzShop ist der geplante Shop für das Bitkauz-Ökosystem. Er soll Produkte und passende Leistungen projektübergreifend an einem Ort auffindbar machen. Die Produktseiten der einzelnen Projekte bleiben die Anlaufstelle für technische Details.
+KauzShop bündelt Interessenlisten und Veranstaltungstickets für das Bitkauz-Ökosystem.
 
-## Erster Entwicklungsstand
+- **LightKauz und PyroKauz** haben jeweils ein Formular für Interessenten an Modulen. Die Vormerkung speichert die E-Mail-Adresse beim gewählten Projekt. Mehrfache Einträge derselben Adresse im selben Projekt werden zusammengeführt.
+- **Ticketshop** zeigt bevorstehende Veranstaltungen und freie Plätze. Reservierungen erhalten auf der Seite eine Buchungsnummer. Je Veranstaltung und E-Mail-Adresse ist eine Reservierung mit bis zu sechs Plätzen möglich.
 
-Für die erste Version ist ein deutschsprachiger Katalog mit Verwaltung vorgesehen. Damit lassen sich Sortiment, Produktdarstellung und Pflege der Daten ausprobieren.
+## Lokal starten
 
-- **Katalog** mit Filtern nach Projekt und Produktart.
-- **Produktseiten** mit Beschreibung, Bildern, Varianten, Anzeigestatus und einem Link zur jeweiligen Projektseite. Preise werden erst angezeigt, wenn sie feststehen.
-- **Verwaltung** zum Anlegen, Bearbeiten und Veröffentlichen von Angeboten.
-- **Status** für Entwürfe, angekündigte Produkte und veröffentlichte Angebote. Die tatsächliche Bestellbarkeit wird separat abgebildet, sobald der Bestellweg feststeht.
+Vorausgesetzt wird PHP ab 8.2 mit PDO_SQLite und SQLite ab 3.38.
 
-Als erste Testkandidaten bieten sich LightKauz-Module und Zubehör sowie Archivkauz-Software an. Serviceleistungen, etwa ein Bring-in-Update, können als eigene Angebotsart geführt werden. Welche Angebote zum Start aufgenommen werden, ist offen.
+```sh
+php -S 127.0.0.1:8080 -t public
+```
 
-## Technischer Vorschlag
+Der KauzShop ist unter [127.0.0.1:8080](http://127.0.0.1:8080/) erreichbar. Die Datenbank entsteht unter `var/`. Der Webserver liefert ausschließlich `public/` aus.
 
-PHP und SQLite als Basis für den ersten Entwicklungsstand. Der Katalog und die Verwaltung nutzen gemeinsame Produktdaten. Produktvarianten erhalten eigene Artikelnummern, sobald sie als eigenständige Angebote geführt werden. Eine Migration legt die Tabellen für Projekte, Produkte und Varianten an. Testangebote werden separat eingespielt.
+## Veranstaltungen und Listen verwalten
 
-## Vor dem Checkout zu entscheiden
+Veranstaltungstermine werden in der Zeitzone Europe/Berlin eingegeben und angezeigt.
 
-- Welches Sortiment zum Start aufgenommen wird und ob physische Produkte, Softwarelizenzen oder Leistungen zuerst angeboten werden.
-- Ob der erste öffentliche Stand Bestellanfragen annimmt oder direkt einen Warenkorb mit Checkout bekommt.
-- Ob KauzShop Lizenzen und Rechnungen später über bestehende Systeme abwickelt oder diese Aufgaben selbst übernimmt.
+```sh
+php bin/shop.php event:add 'Testveranstaltung' 'Wendhausen' '2030-05-01 18:00' 30
+php bin/shop.php interest:list
+php bin/shop.php reservation:list
+php bin/shop.php reservation:cancel BUCHUNGSNUMMER
+```
+
+## PDFs einer Buchung zuordnen
+
+Rechnungen und andere Belege werden außerhalb des KauzShops manuell erstellt. Der Shop verarbeitet keine Zahlungen und erzeugt keine Rechnungen. Die Verwaltung kann vorhandene PDFs zu einer Buchung hinterlegen, auflisten und wieder ausgeben. Die Belege liegen in der Datenbank außerhalb des Webverzeichnisses und bleiben bei einer Stornierung zugeordnet.
+
+```sh
+php bin/shop.php document:add BUCHUNGSNUMMER rechnung.pdf
+php bin/shop.php document:list BUCHUNGSNUMMER
+php bin/shop.php document:read BUCHUNGSNUMMER DOKUMENT_ID > rechnung-kopie.pdf
+```
+
+Der Entwicklungsstand ist für lokale Tests gedacht. Für öffentliche Interessenlisten stehen E-Mail-Bestätigung, Abmeldung und Versand von Projektupdates aus. Der Ticketshop unterstützt bisher Testreservierungen und die manuelle Verwaltung. Automatische Bestätigungsmails, digitale Eintrittskarten und ein Kundenbereich für Dokumente stehen aus.
